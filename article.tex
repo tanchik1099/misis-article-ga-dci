@@ -1,4 +1,5 @@
 \documentclass{misisarticle}
+\usepackage{graphicx}
 \grnti{49.33.29}
 \asjc{1705}
 \title{Оптимизация трафика по L2 и L3 путям при коммуникации датацентров на основе генетического алгоритма}
@@ -32,16 +33,9 @@ Voice & Чувствительность к задержке и джиттеру
 \end{table}
 \begin{figure*}[t]
 \centering
-\setlength{\unitlength}{1mm}
-\begin{picture}(150,30)
-\put(0,8){\framebox(30,14){ЦОД MDM}}
-\put(120,8){\framebox(30,14){ЦОД MDR}}
-\put(30,19){\line(1,0){90}}
-\put(30,11){\line(1,0){90}}
-\put(55,21){\makebox(40,5){L2: Ethernet, FCoE}}
-\put(55,3){\makebox(40,5){L3: IP}}
-\end{picture}
-\caption{Укрупнённая логическая схема двух путей DCI (не физическая топология).}
+\includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{images/topology.png}
+\caption{Схема межцентровой сети DCI.}
+\label{fig:topology}
 \end{figure*}
 \section{Математическая постановка}
 Пусть $K$ --- множество классов, $\lambda_k$ --- интенсивность поступления пакетов класса $k$ (пакет/с), $\mu_2,\mu_3>0$ --- эффективные интенсивности обслуживания путей (пакет/с). Переменная $x_k=1$ соответствует L2, $x_k=0$ --- L3. Суммарная интенсивность $\Lambda=\sum_{k\in K}\lambda_k>0$.
