@@ -63,31 +63,12 @@
   pdfborder={0 0 0}
 }
 
-\IfFontExistsTF{Times New Roman}{%
-  \setmainfont{Times New Roman}[
-    Ligatures=TeX,
-    BoldFont={Times New Roman Bold},
-    ItalicFont={Times New Roman Italic},
-    BoldItalicFont={Times New Roman Bold Italic},
-  ]%
-  \newfontfamily\cyrillicfont{Times New Roman}[
-    Ligatures=TeX,
-    BoldFont={Times New Roman Bold},
-    ItalicFont={Times New Roman Italic},
-    BoldItalicFont={Times New Roman Bold Italic},
-  ]%
-  \newfontfamily\cyrillicfontsf{Times New Roman}[
-    BoldFont={Times New Roman Bold},
-    ItalicFont={Times New Roman Italic},
-    BoldItalicFont={Times New Roman Bold Italic},
-  ]%
-  \newfontfamily\cyrillicfonttt{Courier New}%
-}{%
-  \setmainfont{TeX Gyre Termes}[Ligatures=TeX]%
-  \newfontfamily\cyrillicfont{TeX Gyre Termes}[Ligatures=TeX]%
-  \newfontfamily\cyrillicfontsf{TeX Gyre Termes}%
-  \newfontfamily\cyrillicfonttt{TeX Gyre Cursor}%
-}
+\setmainfont{CMU Serif}
+\newfontfamily\cyrillicfont{CMU Serif}
+\setsansfont{CMU Sans Serif}
+\newfontfamily\cyrillicfontsf{CMU Sans Serif}
+\setmonofont{CMU Typewriter Text}
+\newfontfamily\cyrillicfonttt{CMU Typewriter Text}
 
 \setlength{\parindent}{0.51cm}
 \setlength{\parskip}{0pt plus 1pt minus 1pt}
