@@ -4,29 +4,53 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install TeX and Cyrillic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-xetex texlive-lang-cyrillic texlive-latex-extra fonts-cmu poppler-utils
+          fc-match "CMU Serif"
       - name: Compile LaTeX (XeLaTeX)
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: article.tex
-          compiler: xelatex
+        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error article.tex
+      - name: Validate PDF text and references
+        run: |
+          pdftotext article.pdf article-check.txt
+          grep -q 'Оптимизация' article-check.txt
+          grep -q 'Селиверстова' article-check.txt
+          if grep -Eq 'Missing character:|There were undefined (references|citations)|Citation .* undefined' article.log; then
+            echo "Missing glyphs or unresolved references"
+            exit 1
+          fi
 
       - name: Upload PDF as artifact
         uses: actions/upload-artifact@v4
         with:
           name: article-pdf
           path: article.pdf
+          if-no-files-found: error
 
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-pdf
       - name: Create Release and attach PDF
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
