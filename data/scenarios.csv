@@ -1,0 +1,5 @@
+load_fraction,mu_l2_pps,mu_l3_pps,max_utilization,lan_pps,backup_pps,fcoe_pps,mgmt_pps,voice_pps,lan_max_ms,backup_max_ms,fcoe_max_ms,mgmt_max_ms,voice_max_ms
+0.30,1000,1000,0.8,150,150,150,60,90,10,20,10,8,5
+0.60,1000,1000,0.8,300,300,300,120,180,10,20,10,8,5
+0.75,1000,1000,0.8,375,375,375,150,225,10,20,10,8,5
+0.60,900,1100,0.8,330,280,260,150,180,10,20,10,8,5
