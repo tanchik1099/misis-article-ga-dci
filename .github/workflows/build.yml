@@ -20,14 +20,16 @@ jobs:
       - name: Install TeX and Cyrillic fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-xetex texlive-lang-cyrillic texlive-latex-extra fonts-cmu poppler-utils
-          fc-match "CMU Serif"
+          sudo apt-get install -y latexmk texlive-xetex texlive-lang-cyrillic texlive-latex-extra fonts-liberation poppler-utils
+          fc-match "Liberation Serif"
       - name: Compile LaTeX (XeLaTeX)
         run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error article.tex
+      - name: Reproduce all four scenarios
+        run: python3 experiment.py
       - name: Validate PDF text and references
         run: |
           pdftotext article.pdf article-check.txt
-          grep -q 'Оптимизация' article-check.txt
+          grep -q 'Сравнение методов' article-check.txt
           grep -q 'Селиверстова' article-check.txt
           if grep -Eq 'Missing character:|There were undefined (references|citations)|Citation .* undefined' article.log; then
             echo "Missing glyphs or unresolved references"
